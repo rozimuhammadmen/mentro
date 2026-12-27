@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentor.uz Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      /* Skrinshotdagi chuqur to'q-ko'k (Midnight Navy) fon */
+      background-color: #061325;
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(14, 165, 233, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 12% 78%, rgba(2, 132, 199, 0.10) 0%, transparent 45%),
+        linear-gradient(180deg, #061325 0%, #08182e 55%, #050f1e 100%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      min-height: 100vh;
+      margin: 0;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Kun (Yorqin tong) rejimi */
+    body.light-mode {
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(14, 165, 233, 0.12) 0px, transparent 45%),
+        linear-gradient(160deg, #f1f5f9 0%, #e2e8f0 55%, #f8fafc 100%);
+      color: #0f172a;
+    }
+
+    body.light-mode .glass-box {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #0f172a;
+      box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
+    }
+    body.light-mode .text-white { color: #0f172a !important; }
+    body.light-mode .text-sky-100,
+    body.light-mode .text-sky-200 { color: #334155 !important; }
+    body.light-mode header {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    body.light-mode .sub-card {
+      background: #f8fafc !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+    }
+    body.light-mode .text-slate-300,
+    body.light-mode .text-slate-400 {
+      color: #475569 !important;
+    }
+    body.light-mode .text-sky-200,
+    body.light-mode .text-sky-300 {
+      color: #0284c7 !important;
+    }
+    body.light-mode input,
+    body.light-mode select,
+    body.light-mode textarea {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
+
+    body.light-mode .glass-box {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(14, 165, 233, 0.25);
+      color: #0f172a;
+    }
+    body.light-mode .text-white { color: #0f172a !important; }
+    body.light-mode .text-sky-100,
+    body.light-mode .text-sky-200 { color: #1e3a8a !important; }
+    body.light-mode header {
+      background: rgba(255, 255, 255, 0.82) !important;
+      border-bottom-color: rgba(14, 165, 233, 0.22) !important;
+    }
+    body.light-mode .sub-card {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(14, 165, 233, 0.22) !important;
+    }
+    body.light-mode .text-slate-300,
+    body.light-mode .text-slate-400 {
+      color: #475569 !important;
+    }
+    body.light-mode .text-sky-200,
+    body.light-mode .text-sky-300 {
+      color: #0369a1 !important;
+    }
+    body.light-mode input,
+    body.light-mode select,
+    body.light-mode textarea {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: rgba(14, 165, 233, 0.35) !important;
+    }
+    body.light-mode .glass-box {
+      box-shadow: 0 12px 32px -12px rgba(14, 165, 233, 0.18);
+    }
+
+    /* Skrinshotdagi kabi toza to'q-ko'k kartalar */
+    .glass-box {
+      background: rgba(10, 26, 48, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+    }
+
+    .sub-card {
+      background: rgba(13, 33, 60, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+    }
+
+    .soft-shadow {
+      box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.72);
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 14px 30px -12px rgba(2, 132, 199, 0.22);
+    }
+
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: rgba(14, 165, 233, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+    body.light-mode .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff !important;
+    }
+
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.is-open .faq-answer { max-height: 260px; }
+    .faq-item.is-open .faq-icon { transform: rotate(180deg); }
+    .faq-icon { transition: transform 0.25s ease; }
+
+    #toast {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- TOAST XABARNOMA -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl glass-box text-sm font-semibold text-white soft-shadow opacity-0 translate-y-4 pointer-events-none"></div>
+
+  <!-- HEADER / NAVIGATSIYA -->
+  <header class="sticky top-0 z-40 bg-[#061325]/85 backdrop-blur-md border-b border-sky-400/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <div onclick="switchTab('home')" class="flex items-center gap-3 cursor-pointer group">
+          <!-- Premium Mentor.uz SVG Logotip -->
+          <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 p-[1.5px] shadow-[0_0_20px_rgba(56,189,248,0.45)] group-hover:scale-105 group-hover:shadow-[0_0_26px_rgba(56,189,248,0.65)] transition-all duration-300">
+            <div class="w-full h-full rounded-[14px] bg-[#071528] flex items-center justify-center relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-tr from-sky-500/20 via-transparent to-cyan-300/25"></div>
+              <svg class="w-7 h-7 relative z-10" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="mLogoGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="55%" stop-color="#60a5fa" />
+                    <stop offset="100%" stop-color="#818cf8" />
+                  </linearGradient>
+                </defs>
+                <path d="M18 4L31 10.5L18 17L5 10.5L18 4Z" stroke="url(#mLogoGrad)" stroke-width="2" stroke-linejoin="round" fill="rgba(56,189,248,0.18)"/>
+                <path d="M9 28V16.5L18 22.5L27 16.5V28" stroke="url(#mLogoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="18" cy="29.5" r="2" fill="#38bdf8"/>
+                <path d="M31 10.5V17.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-1">
+              <h1 class="font-extrabold text-white leading-tight text-lg tracking-tight">Mentor<span class="text-sky-400">.uz</span></h1>
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" title="Jonli platforma"></span>
+            </div>
+            <p class="text-[10px] text-sky-300/80 uppercase tracking-[0.14em] font-semibold">Online dars platformasi</p>
+          </div>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-2">
+          <button type="button" onclick="toggleTheme()" id="theme-toggle-mobile" class="w-9 h-9 rounded-xl bg-white/10 border border-white/25 text-sm flex items-center justify-center" title="Tun / Kun">☀️</button>
+          <button type="button" onclick="switchTab('coins')" class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold flex items-center gap-1">
+            <span>🪙</span> <span id="header-coins-mobile">0</span>
+          </button>
+          <button type="button" id="header-auth-btn-mobile" onclick="switchTab('cabinet')" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition">
+            Ro'yxatdan o'tish
+          </button>
+          <button type="button" id="header-profile-btn-mobile" onclick="switchTab('cabinet')" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl bg-sky-500/15 border border-sky-400/35 text-white text-xs font-bold transition">
+            <span id="header-avatar-mobile" class="w-6 h-6 rounded-full bg-sky-400 text-slate-950 flex items-center justify-center text-[10px] font-extrabold">U</span>
+            <span id="header-name-mobile" class="max-w-[72px] truncate">Profil</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop va Planshet Navigatsiya menyusi (hamma ekranlarda ko'rinadi) -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-2xl bg-slate-950/50 border border-sky-400/15 w-full lg:w-auto">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn active px-3 sm:px-4 py-2 rounded-xl border border-transparent text-xs font-bold text-slate-300 hover:text-white">
+          Bosh sahifa
+        </button>
+        <button type="button" data-tab="teachers" onclick="switchTab('teachers')" class="tab-btn px-3 sm:px-4 py-2 rounded-xl border border-transparent text-xs font-bold text-slate-300 hover:text-white">
+          Mentorlar
+        </button>
+        <button type="button" data-tab="coins" onclick="switchTab('coins')" class="tab-btn px-3 sm:px-4 py-2 rounded-xl border border-transparent text-xs font-bold text-slate-300 hover:text-white">
+          Coin do'koni
+        </button>
+        <button type="button" data-tab="jolly" onclick="switchTab('jolly')" class="tab-btn px-3 sm:px-4 py-2 rounded-xl border border-transparent text-xs font-bold text-slate-300 hover:text-white flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Jonli xona
+        </button>
+        <button type="button" data-tab="cabinet" onclick="switchTab('cabinet')" class="tab-btn px-3 sm:px-4 py-2 rounded-xl border border-transparent text-xs font-bold text-slate-300 hover:text-white">
+          Profil
+        </button>
+      </nav>
+
+      <!-- Desktop o'ng tugmalar -->
+      <div class="hidden lg:flex items-center gap-2.5">
+        <button type="button" onclick="toggleTheme()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 transition" title="Tun / Kun">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Kun</span>
+        </button>
+        <button type="button" onclick="switchTab('coins')" class="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-amber-200 text-xs font-bold flex items-center gap-1.5 transition">
+          <span>🪙</span> <span id="header-coins">0</span>
+        </button>
+        <button type="button" id="header-auth-btn" onclick="switchTab('cabinet')" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold transition shadow-md">
+          Ro'yxatdan o'tish
+        </button>
+        <button type="button" id="header-profile-btn" onclick="switchTab('cabinet')" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-white text-xs font-bold transition">
+          <span id="header-avatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-slate-950 flex items-center justify-center text-xs font-extrabold">U</span>
+          <span id="header-name" class="max-w-[110px] truncate">Profil</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ASOSIY KONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+
+    <!-- 1. BOSH SAHIFA -->
+    <section id="tab-home" class="space-y-10">
+      <!-- 01 · HERO -->
+      <div class="glass-box rounded-3xl p-6 sm:p-10 soft-shadow space-y-8 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(56,189,248,0.18),transparent_50%)] pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold tracking-wide flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Umumiy Server: <span id="server-online-count">1</span> onlayn
+            </span>
+            <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-bold tracking-wide">
+              🚀 Beta Ustoz · 1 kunlik bepul sinov
+            </span>
+            <span id="home-jolly-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+              Ko'rgazma
+            </span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight">
+            Dasturlash va IT sohasini <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-cyan-300">amaliyotchi mentorlar</span> bilan o'rganing
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+            Quruq nazariya emas — jonli Google Meet darslari, AI diqqat nazorati, real kod tekshiruvi va birinchi daromadga olib boradigan aniq yo'l.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="switchTab('teachers')" class="px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-sm font-extrabold transition shadow-[0_10px_28px_-8px_rgba(56,189,248,0.6)]">
+              Mentorlarni ko'rish
+            </button>
+            <button type="button" onclick="switchTab('coins')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-bold transition">
+              Coin do'koni
+            </button>
+            <button type="button" onclick="switchTab('jolly')" class="px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-sm font-bold transition">
+              🎥 Jonli xonaga kirish
+            </button>
+          </div>
+        </div>
+
+        <!-- Statistika qatori -->
+        <div class="border-t border-slate-700/60 pt-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-white">120+</p>
+            <p class="text-xs text-slate-400 mt-1">Tajribali mentorlar</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-white">4.9 / 5</p>
+            <p class="text-xs text-slate-400 mt-1">O'rtacha baho</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-white">3 400+</p>
+            <p class="text-xs text-slate-400 mt-1">O'tkazilgan darslar</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+            <p class="text-xs text-slate-400 mt-1">Jonli amaliy darslar</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top mentorlar sarlavha qismi -->
+      <div class="space-y-5 pt-2">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h3 class="text-2xl font-extrabold text-white">Top mentorlar</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Eng ko'p tanlangan amaliyotchi ustozlar</p>
+          </div>
+          <button type="button" onclick="switchTab('teachers')" class="text-xs sm:text-sm font-semibold text-sky-400 hover:text-sky-300 transition">
+            Barchasini ko'rish →
+          </button>
+        </div>
+        <div id="home-top-teachers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- 4-SECTION: YO'NALISHLAR -->
+      <div class="space-y-5 pt-2">
+        <div>
+          <p class="text-[11px] font-bold tracking-wider uppercase text-sky-400">04 · Yo'nalishlar</p>
+          <h3 class="text-2xl font-extrabold text-white mt-1">Qaysi sohani o'rganmoqchisiz?</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="switchTab('teachers')" class="glass-box rounded-2xl p-5 card-hover cursor-pointer space-y-2">
+            <div class="text-2xl">💻</div>
+            <h4 class="font-bold text-white">Frontend</h4>
+            <p class="text-xs text-slate-400">HTML, CSS, JavaScript, React va zamonaviy interfeyslar.</p>
+          </div>
+          <div onclick="switchTab('teachers')" class="glass-box rounded-2xl p-5 card-hover cursor-pointer space-y-2">
+            <div class="text-2xl">⚙️</div>
+            <h4 class="font-bold text-white">Backend</h4>
+            <p class="text-xs text-slate-400">Python, Node.js, ma'lumotlar bazasi va REST API.</p>
+          </div>
+          <div onclick="switchTab('teachers')" class="glass-box rounded-2xl p-5 card-hover cursor-pointer space-y-2">
+            <div class="text-2xl">🎨</div>
+            <h4 class="font-bold text-white">UI/UX Dizayn</h4>
+            <p class="text-xs text-slate-400">Figma, mobil ilovalar dizayni va prototiplash.</p>
+          </div>
+          <div onclick="switchTab('teachers')" class="glass-box rounded-2xl p-5 card-hover cursor-pointer space-y-2">
+            <div class="text-2xl">🤖</div>
+            <h4 class="font-bold text-white">Python & AI</h4>
+            <p class="text-xs text-slate-400">Telegram botlar, avtomatlashtirish va sun'iy intellekt.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-SECTION: NIMA UCHUN MENTOR.UZ -->
+      <div class="glass-box rounded-2xl p-6 sm:p-8 soft-shadow space-y-5">
+        <div>
+          <p class="text-[11px] font-bold tracking-wider uppercase text-sky-400">05 · Afzalliklar</p>
+          <h3 class="text-2xl font-extrabold text-white mt-1">Nima uchun aynan Mentor.uz?</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="sub-card rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-white text-sm">1-ga-1 jonli muloqot</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Yozilgan video emas — real ustoz bilan jonli savol-javob va kod tahlili.</p>
+          </div>
+          <div class="sub-card rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-white text-sm">Moslashuvchan obuna</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">15 kunlik yoki 1 oylik rejalardan o'zingizga qulayini tanlaysiz.</p>
+          </div>
+          <div class="sub-card rounded-2xl p-5 space-y-2">
+            <h4 class="font-bold text-white text-sm">Coin rag'batlantirish tizimi</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">Faollik uchun Coin yig'ib, qo'shimcha dars va maslahatlarga almashtirasiz.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-SECTION: KO'P BERILADIGAN SAVOLLAR (FAQ) -->
+      <div class="space-y-4 pb-2">
+        <div>
+          <p class="text-[11px] font-bold tracking-wider uppercase text-sky-400">06 · Savol-javoblar</p>
+          <h3 class="text-2xl font-extrabold text-white mt-1">Ko'p beriladigan savollar</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="faq-item glass-box rounded-2xl overflow-hidden">
+            <button type="button" onclick="this.parentElement.classList.toggle('is-open')" class="w-full px-5 py-4 flex items-center justify-between text-left font-bold text-white text-sm">
+              <span>O'quvchi yoki Mentor sifatida qanday ro'yxatdan o'taman?</span>
+              <span class="faq-icon text-sky-400">⌄</span>
+            </button>
+      <!-- 08 · HOZIROQ BOSHLANG CTA -->
+      <div class="glass-box rounded-3xl p-6 sm:p-10 soft-shadow text-center space-y-4 border border-sky-400/25">
+        <p class="text-[11px] font-bold tracking-wider uppercase text-sky-400">08 · Hoziroq boshlang</p>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Birinchi darsingizni bugunoq band qiling</h3>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">Ro'yxatdan o'ting, +50 Coin bonus oling va o'zingizga mos mentor bilan jonli ta'limni boshlang.</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" onclick="switchTab('cabinet')" class="px-6 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-sm transition">
+            Ro'yxatdan o'tish (+50 Coin)
+          </button>
+          <button type="button" onclick="switchTab('teachers')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition">
+            Mentorlarni ko'rish
+          </button>
+        </div>
+      </div>
+
+      <!-- 09 · JONLI DARS KO'RGAZMASI (Rasm + Tajribali Ustoz + Eng yaxshi o'quvchi) -->
+      <div class="glass-box rounded-3xl p-6 sm:p-8 soft-shadow grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border border-sky-400/20">
+        <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-sky-400/25 bg-[#071a30]">
+          <img
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
+            onerror="this.src='https://placehold.co/800x520/071a30/38bdf8?text=Mentor.uz+Jonli+Dars'"
+            alt="Ustoz va o'quvchilar jonli dars jarayonida"
+            class="w-full h-64 sm:h-80 object-cover"
+          />
+          <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-emerald-400/40 text-emerald-300 text-[11px] font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Jonli dashboard yoqilgan
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <p class="text-[11px] font-bold tracking-wider uppercase text-sky-400">09 · Jonli dars ko'rgazmasi</p>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">Ustoz va o'quvchilar bir jamoada — real natija</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Tajribali mentorlarimiz (<strong class="text-white">5–8 yillik amaliy tajriba</strong>) har bir darsni jonli dashboard, kod tekshiruvi va AI diqqat nazorati bilan olib boradi.
+          </p>
+          <div class="sub-card rounded-2xl p-4 border border-sky-400/20 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 font-extrabold text-sm shrink-0">
+              🏆
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-white">Eng faol o'quvchi (Server reytingi)</p>
+              <p class="text-[11px] text-emerald-300 mt-0.5">Dars qoldirmaydigan va eng yaxshi o'qiydigan o'quvchi avtomatik shu yerda chiqadi</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" onclick="switchTab('jolly')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+              🎥 Jonli dashboardni ko'rish
+            </button>
+            <button type="button" onclick="switchTab('teachers')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition">
+              Ustozlar bilan tanishish
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 · NATIJALAR VA HAMKORLAR -->
+      <div class="glass-box rounded-3xl p-6 sm:p-8 soft-shadow space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold tracking-wider uppercase text-sky-400">10 · Hamkorlar va natijalar</p>
+            <h3 class="text-2xl font-extrabold text-white mt-1">Bitiruvchilarimiz ishlayotgan kompaniyalar</h3>
+          </div>
+          <span class="text-xs font-semibold text-sky-300">94% ishga joylashish darajasi</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="sub-card rounded-2xl py-4 px-3 font-extrabold text-white text-sm tracking-wide">Uzum Market</div>
+          <div class="sub-card rounded-2xl py-4 px-3 font-extrabold text-white text-sm tracking-wide">Payme</div>
+          <div class="sub-card rounded-2xl py-4 px-3 font-extrabold text-white text-sm tracking-wide">Click</div>
+          <div class="sub-card rounded-2xl py-4 px-3 font-extrabold text-white text-sm tracking-wide">IT Park</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. USTOZLAR BO'LIMI -->
+    <section id="tab-teachers" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Ustozlar va Mentorlar</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">O'zingizga mos ustozni tanlang va darsni band qiling.</p>
+        </div>
+      </div>
+
+      <div id="teachers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 3. JOLLIY BO'LIM -->
+    <section id="tab-jolly" class="hidden space-y-6">
+      <div class="glass-box rounded-3xl p-6 sm:p-8 soft-shadow space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Jonli xona</h2>
+            <p class="text-xs text-sky-100">Ustoz va o'quvchilar bir xonada — jonli video, kod va chat.</p>
+          </div>
+          <span id="jolly-page-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">Ko'rgazma</span>
+        </div>
+
+        <!-- Jonli xona banner rasmi va qisqa ta'sirli matn -->
+        <div class="rounded-2xl overflow-hidden border border-sky-400/25 bg-[#071a30]">
+          <div class="relative">
+            <img
+              src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/1200x360/071a30/38bdf8?text=Mentor.uz+Jonli+Onlayn+Dars'"
+              alt="Jonli onlayn dars xonasi"
+              class="w-full h-48 sm:h-60 object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#061325] via-[#061325]/35 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/25 backdrop-blur-md border border-emerald-400/40 text-emerald-200 text-[11px] font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Onlayn jonli dars
+              </span>
+              <span class="text-[11px] font-semibold text-sky-200/90">HD Video · AI Diqqat nazorati · Kod tahlili</span>
+            </div>
+          </div>
+          <div class="px-5 py-4 bg-[#07162b]/90 border-t border-sky-400/15">
+            <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">
+              “Bu shunchaki video qo'ng'iroq emas — <span class="text-sky-300">ustoz va o'quvchi bir xonada</span>, jonli kod, real muloqot va har bir darsda aniq natija.”
+            </p>
+          </div>
+        </div>
+
+        <div id="jolly-locked-view" class="sub-card rounded-2xl p-6 text-center space-y-4">
+          <div class="text-4xl">🔒</div>
+          <h3 id="jolly-locked-title" class="text-xl font-extrabold text-white">Jolliy bo'lim hozircha yopiq</h3>
+          <p id="jolly-locked-desc" class="text-sm text-sky-100 max-w-lg mx-auto">
+            Avval Kabinetda ro'yxatdan o'ting, so'ngra Ustozlar bo'limidan biror ustozga darsga yoziling.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button type="button" id="jolly-locked-reg-btn" onclick="switchTab('cabinet')" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition">Ro'yxatdan o'tish</button>
+            <button type="button" id="jolly-locked-start-btn" onclick="switchTab('cabinet')" class="hidden px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">🎥 Jonli xonani boshlash</button>
+            <button type="button" onclick="switchTab('teachers')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition">Ustoz tanlash</button>
+          </div>
+        </div>
+
+        <div id="jolly-unlocked-view" class="hidden space-y-4">
+          <!-- GOOGLE MEET USLUBIDAGI JONLI VIDEO XONA -->
+          <div class="sub-card rounded-2xl p-4 sm:p-5 space-y-4 border border-sky-400/25">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                Jonli Dars Xonasi (Google Meet)
+              </h4>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="live-focus-summary" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold">🟢 Diqqat nazorati faol</span>
+                <button type="button" onclick="simulateAttentionToggle()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold text-sky-200 transition">
+                  👁️ Kameraga qarashni tekshirish
+                </button>
+              </div>
+            </div>
+
+            <!-- Ishtirokchilar video katakchalari (2 ga bo'lingan: O'rtada katta Domla, chekkasida o'quvchilar) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+              <div id="meet-mentor-stage" class="lg:col-span-8"></div>
+              <div id="meet-students-rail" class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3"></div>
+            </div>
+
+            <!-- Pastki boshqaruv paneli -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2 border-t border-white/10">
+              <button type="button" id="btn-meet-mic" onclick="toggleMeetMic()" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition">
+                🎤 Mikrofon: Yoniq
+              </button>
+              <button type="button" id="btn-meet-cam" onclick="toggleMeetCam()" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition">
+                📹 Kamera: Yoniq
+              </button>
+              <button type="button" onclick="switchTab('home')" class="px-4 py-2.5 rounded-full bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold transition">
+                ✕ Xonadan chiqish
+              </button>
+            </div>
+          </div>
+
+          <!-- KOD YUBORISH VA TEKSHIRISH -->
+          <div class="sub-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-white text-sm">💻 Jonli Kod Tekshirish</h4>
+              <span id="code-check-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+            </div>
+            <textarea id="live-code-input" rows="3" placeholder="Kod yozing yoki tashlang (masalan: console.log('Salom Mentor.uz');)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-sky-400/25 text-emerald-300 font-mono text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p id="code-check-result" class="text-xs text-sky-200/80">Kodni kiriting va tekshirish tugmasini bosing.</p>
+              <button type="button" onclick="checkSubmittedCode()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition">
+                Kodni tekshirish
+              </button>
+            </div>
+          </div>
+
+          <div class="sub-card rounded-2xl p-5 space-y-3">
+            <h4 class="font-bold text-white text-sm">Jonli dars chati</h4>
+            <div id="jolly-chat-box" class="h-44 overflow-y-auto space-y-2 pr-1 text-xs"></div>
+            <form onsubmit="sendChatMessage(event)" class="flex gap-2">
+              <input id="jolly-chat-input" type="text" placeholder="Ustozga savol yozing..." class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/25 text-white placeholder-sky-200/70 text-xs focus:outline-none focus:border-sky-300" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition">Yuborish</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COIN, TO'LOV REJALARI VA MENTOR RUXSATI -->
+    <section id="tab-coins" class="hidden space-y-6">
+      <div class="glass-box rounded-3xl p-6 sm:p-8 soft-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">Coin va Obuna bo'limi</h2>
+          <p class="text-sm text-sky-100">Balansingizni ko'ring, 15 kunlik yoki 1 oylik rejani tanlang va Coin do'konidan xarid qiling.</p>
+        </div>
+        <div class="px-5 py-3 rounded-2xl bg-amber-400/20 border border-amber-300/40 text-amber-200 font-extrabold text-xl">
+          🪙 <span id="coins-page-balance">0</span> Coin
+        </div>
+      </div>
+
+      <!-- 15 kunlik / 1 oylik to'lov rejalari -->
+      <div class="glass-box rounded-3xl p-6 sm:p-8 soft-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">📅 Ta'lim to'lov rejalari (15 kunlik / 1 oylik)</h3>
+            <p class="text-xs text-sky-100">O'zingizga qulay davomiylikni tanlang — istalgan vaqtda o'zgartirish mumkin.</p>
+          </div>
+          <span class="text-xs font-bold text-sky-200">Tanlangan: <span id="selected-plan-label">Tanlanmagan</span></span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div id="plan-15" class="sub-card p-5 rounded-2xl flex flex-col justify-between gap-4 card-hover">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200 text-[11px] font-bold mb-2">Tezkor boshlash</span>
+              <p class="font-bold text-white text-lg">15 kunlik obuna</p>
+              <p class="text-xs text-sky-100 mt-1">Mentor bilan jonli darslar, uyga vazifa tekshiruvi va chatga 15 kunlik ruxsat.</p>
+            </div>
+            <button type="button" onclick="selectPaymentPlan('15 kunlik')" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-xs transition">
+              15 kunlikni tanlash
+            </button>
+          </div>
+          <div id="plan-30" class="sub-card p-5 rounded-2xl flex flex-col justify-between gap-4 card-hover">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-amber-400/25 text-amber-200 text-[11px] font-bold mb-2">Eng ommabop</span>
+              <p class="font-bold text-white text-lg">1 oylik obuna (30 kun)</p>
+              <p class="text-xs text-sky-100 mt-1">To'liq oylik mentorlik, barcha jonli xonalar va testlarga cheklanmagan kirish.</p>
+            </div>
+            <button type="button" onclick="selectPaymentPlan('1 oylik')" class="w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-extrabold text-xs transition">
+              1 oylikni tanlash
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mentor ruxsati va Jonli xona -->
+      <div class="glass-box rounded-3xl p-6 sm:p-8 soft-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">🛡️ Mentor ruxsati va Jonli xona</h3>
+            <p class="text-xs text-sky-100">O'quvchi ustozga yozilgach, mentor ruxsat bergandagina jonli xona ochiladi.</p>
+          </div>
+          <span id="mentor-approval-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+            Ruxsat kutilmoqda
+          </span>
+        </div>
+        <div class="sub-card p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <p id="mentor-approval-desc" class="text-sm text-sky-100">
+            Mentor sizning so'rovingizni tasdiqlagandan keyin jonli xona tugmasi faollashadi.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="toggleMentorApproval()" id="mentor-approve-btn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold transition">
+              Mentor ruxsatini berish
+            </button>
+            <button type="button" onclick="enterApprovedLiveRoom()" id="live-room-btn" disabled class="px-4 py-2 rounded-xl bg-white/15 text-sky-100/60 border border-white/20 text-xs font-bold cursor-not-allowed transition">
+              🔒 Jonli xonaga kirish
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coin Do'koni -->
+      <div class="glass-box rounded-3xl p-6 sm:p-8 soft-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-extrabold text-white">🛒 Coin Do'koni</h3>
+            <p class="text-xs text-sky-100">Yig'ilgan Coinlaringizni quyidagi imtiyozlarga almashtiring.</p>
+          </div>
+          <span class="text-xs font-bold text-amber-200">Xarid qilingan: <span id="owned-count">0</span></span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="sub-card rounded-2xl p-4 flex flex-col justify-between gap-3 border border-sky-400/20">
+            <div class="space-y-1.5">
+              <div class="text-2xl">💬</div>
+              <h4 class="font-bold text-white text-sm">1 soatlik konsultatsiya</h4>
+              <p class="text-xs text-slate-400">Mentor bilan 1-ga-1 savol-javob va yo'nalish tanlash.</p>
+            </div>
+            <button type="button" onclick="buyShopItem('1 soatlik konsultatsiya', 200)" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+              🪙 200 Coin — Olish
+            </button>
+          </div>
+          <div class="sub-card rounded-2xl p-4 flex flex-col justify-between gap-3 border border-sky-400/20">
+            <div class="space-y-1.5">
+              <div class="text-2xl">💻</div>
+              <h4 class="font-bold text-white text-sm">Loyiha Kod Review</h4>
+              <p class="text-xs text-slate-400">Kodingizni senior mentor to'liq tekshirib beradi.</p>
+            </div>
+            <button type="button" onclick="buyShopItem('Loyiha Kod Review', 300)" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+              🪙 300 Coin — Olish
+            </button>
+          </div>
+          <div class="sub-card rounded-2xl p-4 flex flex-col justify-between gap-3 border border-sky-400/20">
+            <div class="space-y-1.5">
+              <div class="text-2xl">🎯</div>
+              <h4 class="font-bold text-white text-sm">Intervyu tayyorgarligi</h4>
+              <p class="text-xs text-slate-400">Ishga kirish uchun real mock-intervyu mashg'uloti.</p>
+            </div>
+            <button type="button" onclick="buyShopItem('Intervyu tayyorgarligi', 500)" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+              🪙 500 Coin — Olish
+            </button>
+          </div>
+          <div class="sub-card rounded-2xl p-4 flex flex-col justify-between gap-3 border border-sky-400/20">
+            <div class="space-y-1.5">
+              <div class="text-2xl">🏆</div>
+              <h4 class="font-bold text-white text-sm">VIP Sertifikat & Badge</h4>
+              <p class="text-xs text-slate-400">Profilingizda maxsus VIP nishon va sertifikat.</p>
+            </div>
+            <button type="button" onclick="buyShopItem('VIP Sertifikat & Badge', 1000)" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+              🪙 1000 Coin — Olish
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KABINET VA RO'YXATDAN O'TISH -->
+    <section id="tab-cabinet" class="hidden space-y-6">
+      <div class="glass-box rounded-3xl p-6 sm:p-8 soft-shadow max-w-6xl mx-auto space-y-6">
+        <div class="space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Kabinet va Ro'yxatdan o'tish</h2>
+          <p class="text-xs sm:text-sm text-sky-100">O'quvchi yoki Mentor sifatida kiring. Ro'yxatdan o'tganingizda +50 Coin bonus beriladi.</p>
+        </div>
+
+        <!-- O'quvchi / Mentor tanlagichi -->
+        <div id="role-switcher" class="max-w-md grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-950/60 border border-sky-400/20">
+          <button type="button" id="role-btn-student" onclick="setRegisterRole('student')" class="py-2.5 rounded-xl bg-sky-500 text-white text-xs font-bold transition">
+            🎓 O'quvchi
+          </button>
+          <button type="button" id="role-btn-mentor" onclick="setRegisterRole('mentor')" class="py-2.5 rounded-xl text-sky-200 hover:bg-white/10 text-xs font-bold transition">
+            👨‍🏫 Mentor
+          </button>
+        </div>
+
+        <!-- Ro'yxatdan o'tish formasi -->
+        <form id="register-form" onsubmit="handleRegister(event)" class="max-w-2xl space-y-4">
+          <input id="reg-role" type="hidden" value="student" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-sky-200 mb-1.5">Ism va familiyangiz</label>
+              <input id="reg-name" type="text" required placeholder="Masalan: Azizbek Karimov" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-sky-200 mb-1.5">Telefon raqamingiz (+998)</label>
+              <input id="reg-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-sky-200 mb-1.5">Yo'nalish</label>
+            <select id="reg-track" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-sm focus:outline-none focus:border-sky-300">
+              <option value="Frontend dasturlash">Frontend dasturlash</option>
+              <option value="Backend dasturlash">Backend dasturlash</option>
+              <option value="UI/UX Dizayn">UI/UX Dizayn</option>
+              <option value="Python & AI">Python & AI</option>
+              <option value="Mobil dasturlash">Mobil dasturlash</option>
+            </select>
+          </div>
+
+          <!-- Faqat Mentor uchun qo'shimcha maydonlar -->
+          <div id="mentor-extra-fields" class="hidden space-y-4 pt-2 border-t border-sky-400/15">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-sky-200 mb-1">Tajribangiz</label>
+                <input id="reg-exp" type="text" placeholder="Masalan: 3 yil" class="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-sky-200 mb-1">Ta'limingiz</label>
+                <input id="reg-edu" type="text" placeholder="Masalan: TATU" class="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-sky-200 mb-1">Qayerda ishlagan?</label>
+                <input id="reg-work" type="text" placeholder="Masalan: Uzum Market" class="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-sky-200 mb-1">Telegram username / ID</label>
+              <input id="reg-telegram" type="text" placeholder="Masalan: @azizbek_dev" class="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+            </div>
+          </div>
+
+          <button type="submit" id="reg-submit-btn" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm transition shadow-lg">
+            O'quvchi bo'lib ro'yxatdan o'tish (+50 Coin)
+          </button>
+        </form>
+
+        <!-- Ro'yxatdan o'tgandan keyingi Profil / Dashboard -->
+        <div id="cabinet-profile" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Chap ustun: Profil kartasi -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="sub-card rounded-2xl overflow-hidden border border-sky-400/25">
+              <div class="h-20 bg-gradient-to-r from-sky-500/40 via-blue-600/35 to-indigo-600/40"></div>
+              <div class="px-5 pb-5 -mt-10 space-y-4">
+                <div class="flex items-end justify-between gap-2">
+                  <div class="relative">
+                    <div id="prof-avatar-initials" class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 border-4 border-[#07162b] flex items-center justify-center text-slate-950 font-extrabold text-2xl shadow-lg">
+                      U
+                    </div>
+                    <span id="prof-status-dot" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 border-[3px] border-[#07162b]"></span>
+                  </div>
+                  <button type="button" onclick="logoutProfile()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition">
+                    Chiqish
+                  </button>
+                </div>
+
+                <div>
+                  <span id="prof-role-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-bold mb-1.5">✨ Profil</span>
+                  <h3 id="prof-name" class="text-xl font-extrabold text-white">—</h3>
+                  <p id="prof-track" class="text-xs text-sky-300 mt-0.5">—</p>
+                  <p id="prof-phone" class="text-xs text-slate-400 mt-0.5">—</p>
+                </div>
+
+                <div id="prof-premium-box" class="hidden p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 to-sky-500/10 border border-amber-400/30 space-y-2">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-amber-200">🎁 1 haftalik tekin Premium</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-bold">7 kun</span>
+                  </div>
+                  <div class="h-1.5 rounded-full bg-slate-900/70 overflow-hidden">
+                    <div class="h-full w-full rounded-full bg-gradient-to-r from-amber-400 to-sky-400"></div>
+                  </div>
+                </div>
+
+                <div id="prof-mentor-details" class="hidden space-y-2 pt-2 border-t border-white/10 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span id="prof-status-text" class="text-emerald-300 font-bold">🟢 Onlayn (Jonli)</span>
+                    <button type="button" id="prof-status-btn" onclick="toggleMyMentorStatus()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white transition">
+                      O'zgartirish
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-1 gap-2 pt-1">
+                    <div class="p-2.5 rounded-xl bg-slate-950/50 border border-sky-400/15">⏳ Tajriba: <strong id="prof-exp" class="text-white">—</strong></div>
+                    <div class="p-2.5 rounded-xl bg-slate-950/50 border border-sky-400/15">🎓 Ta'limi: <strong id="prof-edu" class="text-white">—</strong></div>
+                    <div class="p-2.5 rounded-xl bg-slate-950/50 border border-sky-400/15">💼 Ish joyi: <strong id="prof-work" class="text-white">—</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- O'ng ustun: O'quvchi paneli -->
+          <div id="student-dashboard-panel" class="lg:col-span-8 space-y-4">
+            <div class="sub-card rounded-2xl p-6 space-y-4 border border-sky-400/20">
+              <h4 class="text-lg font-extrabold text-white">🎓 O'quvchi paneli</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-950/50 border border-amber-400/25">
+                  <p class="text-[11px] text-amber-200 font-semibold">Sizning Coin balansingiz</p>
+                  <p class="text-2xl font-extrabold text-amber-300 mt-1">🪙 <span id="student-prof-coins">0</span></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-950/50 border border-sky-400/25">
+                  <p class="text-[11px] text-sky-200 font-semibold">Dars holati</p>
+                  <p id="student-prof-status" class="text-sm font-bold text-white mt-2">Hozircha ustoz tanlanmagan</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="button" onclick="switchTab('teachers')" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold transition">
+                  Ustozlarni ko'rish
+                </button>
+                <button type="button" onclick="switchTab('jolly')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+                  🎥 Jonli xonaga o'tish
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- O'ng ustun: Mentor biznes va davomat paneli -->
+          <div id="mentor-dashboard-panel" class="hidden lg:col-span-8 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="sub-card rounded-2xl p-4">
+                <p class="text-[11px] text-slate-400">Jami o'quvchi</p>
+                <p id="stat-total-students" class="text-2xl font-extrabold text-white mt-1">0</p>
+              </div>
+              <div class="sub-card rounded-2xl p-4">
+                <p class="text-[11px] text-emerald-300">Darsda</p>
+                <p id="stat-online-students" class="text-2xl font-extrabold text-emerald-300 mt-1">0</p>
+              </div>
+              <div class="sub-card rounded-2xl p-4">
+                <p class="text-[11px] text-rose-300">Kelmadi</p>
+                <p id="stat-absent-students" class="text-2xl font-extrabold text-rose-300 mt-1">0</p>
+              </div>
+              <div class="sub-card rounded-2xl p-4">
+                <p class="text-[11px] text-sky-300">Dars tayyorladi</p>
+                <p id="stat-ready-students" class="text-2xl font-extrabold text-sky-300 mt-1">0</p>
+              </div>
+            </div>
+
+            <div class="sub-card rounded-2xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm">🎥 Jonli darsni boshqarish</h4>
+                <div class="flex gap-2">
+                  <button type="button" onclick="toggleMentorLivePanel()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
+                    O'quvchilarni tanlash
+                  </button>
+                  <button type="button" onclick="launchMentorLiveRoom()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+                    Jonli xonani boshlash
+                  </button>
+                </div>
+              </div>
+              <div id="mentor-live-panel" class="hidden pt-2 border-t border-white/10 space-y-2">
+                <div id="mentor-applicants-list" class="space-y-2"></div>
+              </div>
+            </div>
+
+            <div class="sub-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-white text-sm">💳 To'lov kartasini qo'shish (Uzcard / Humo)</h4>
+                <span id="saved-card-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Saqlangan ✓</span>
+              </div>
+              <form onsubmit="saveMentorCard(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="card-number-input" type="text" placeholder="8600 0000 0000 0000" class="px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+                <input id="card-holder-input" type="text" placeholder="Karta egasi ismi" class="px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+                <button type="submit" class="py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition">Saqlash</button>
+              </form>
+              <p id="saved-card-display" class="hidden text-xs text-emerald-300 font-semibold"></p>
+            </div>
+
+            <div class="sub-card rounded-2xl p-5 space-y-3">
+              <h4 class="font-bold text-white text-sm">📋 Sizga yozilgan haqiqiy o'quvchilar va Admin nazorati</h4>
+              <div id="real-students-attendance-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="glass-box border-t border-sky-300/25 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sky-100">
+      <span>© 2026 Mentor.uz Academy. Barcha huquqlar himoyalangan.</span>
+      <a href="https://instagram.com/mentor.uz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-amber-500/20 hover:from-pink-500/35 hover:to-amber-500/35 border border-pink-400/35 text-pink-200 font-bold transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        Instagram
+      </a>
+    </div>
+  </footer>
+
+  <!-- USTOZ BATAFSIL MODAL OYNASI -->
+  <div id="teacher-modal" class="modal-backdrop fixed inset-0 z-50 bg-blue-950/60 flex items-center justify-center p-4" onclick="closeTeacherModal(event)">
+    <div class="modal-panel glass-box rounded-3xl max-w-md w-full p-6 soft-shadow space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="modal-avatar" class="w-12 h-12 rounded-2xl bg-sky-500/40 flex items-center justify-center text-white font-extrabold text-lg">U</div>
+          <div>
+            <h3 id="modal-name" class="text-lg font-extrabold text-white">—</h3>
+            <p id="modal-role" class="text-xs text-sky-200">—</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeTeacherModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold">×</button>
+      </div>
+      <p id="modal-bio" class="text-sm text-sky-100 leading-relaxed">—</p>
+      <div class="sub-card rounded-2xl p-3.5 text-xs text-sky-100 space-y-1.5">
+        <div class="flex justify-between">
+          <span>Tajriba: <strong id="modal-exp" class="text-white">—</strong></span>
+          <span>Reyting: <strong id="modal-rating" class="text-amber-300">—</strong></span>
+        </div>
+        <div>🎓 Ta'limi: <strong id="modal-edu" class="text-white">—</strong></div>
+        <div>💼 Ishlagan joylari: <strong id="modal-work" class="text-white">—</strong></div>
+      </div>
+
+      <!-- Band qilish sozlamalari (Haftalik / Oylik + Soat + Avtomatik komissiya) -->
+      <div class="sub-card rounded-2xl p-4 space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="book-weekly-btn" onclick="setBookingPeriod('weekly')" class="py-2 rounded-xl bg-sky-500 text-slate-950 font-extrabold transition">Haftalik</button>
+          <button type="button" id="book-monthly-btn" onclick="setBookingPeriod('monthly')" class="py-2 rounded-xl bg-white/10 text-sky-200 border border-white/15 font-bold transition">Oylik</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-sky-200 mb-1">Soatlar soni</label>
+            <input id="book-hours" type="number" min="1" max="40" value="4" oninput="updateBookingPrice()" class="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs font-bold focus:outline-none focus:border-sky-300" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-sky-200 mb-1">Qachonga (sana)</label>
+            <input id="book-date" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs focus:outline-none focus:border-sky-300" />
+          </div>
+        </div>
+        <div class="pt-2 border-t border-white/10 space-y-1 text-[11px]">
+          <div class="flex justify-between text-sky-200">
+            <span>Dars narxi:</span>
+            <span id="book-base-price" class="font-bold text-white">0 so'm</span>
+          </div>
+          <div class="flex justify-between text-sky-200">
+            <span>Platforma komissiyasi (+10%):</span>
+            <span id="book-fee-price" class="font-bold text-amber-300">0 so'm</span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold text-white pt-1 border-t border-white/10">
+            <span>Jami to'lov:</span>
+            <span id="book-total-price" class="text-sky-300">0 so'm</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="modal-enroll-btn" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm transition">
+        Darsga yozilish (+50 Coin)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mentoruz_state_v2';
+
+    // Soxta/demo mentorlar olib tashlandi — faqat haqiqiy ro'yxatdan o'tgan mentorlar ko'rinadi
+    const teachers = [];
+
+    function joinBetaTrial() {
+      if (!appState.isRegistered) {
+        switchTab('cabinet');
+        showToast("Avval ismingiz bilan serverga kiring!");
+        return;
+      }
+      appState.enrolledTeacherId = 't_beta';
+      appState.mentorApproved = true;
+      saveState();
+      switchTab('jolly');
+      showToast('1 kunlik bepul Beta Ustoz dars xonasiga kirdingiz!');
+    }
+
+    function sendServerInvite(targetName, targetUid) {
+      if (typeof window.__sendCloudInvite === 'function') {
+        window.__sendCloudInvite(targetName, targetUid);
+      } else {
+        showToast(`${targetName} ga jonli xonaga chaqiruv yuborildi!`);
+      }
+    }
+
+    function renderServerOnlineList(users) {
+      const listEl = document.getElementById('server-online-list');
+      const countHeader = document.getElementById('server-online-count');
+      const countLobby = document.getElementById('lobby-online-count');
+      const total = Math.max(1, (users || []).length);
+      if (countHeader) countHeader.textContent = total;
+      if (countLobby) countLobby.textContent = total;
+      if (!listEl) return;
+
+      const items = (users && users.length) ? users : [
+        {
+          uid: 'beta',
+          name: appState.student?.name || 'Beta Ustoz (Admin)',
+          role: appState.student?.role === 'mentor' ? 'mentor' : 'admin',
+          track: appState.student?.track || 'Asosiy server'
+        }
+      ];
+
+      listEl.innerHTML = items.map(u => {
+        const initials = (u.name || 'U').split(' ').map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase();
+        const roleLabel = u.role === 'mentor' ? '👨‍🏫 Mentor' : (u.role === 'admin' ? '🛡️ Beta Ustoz' : "🎓 O'quvchi");
+        return `
+          <div class="sub-card rounded-2xl p-4 flex items-center justify-between gap-3 border border-emerald-400/25">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="relative w-10 h-10 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 font-extrabold text-xs shrink-0">
+                ${initials}
+                <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#071a30]"></span>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-white truncate">${u.name}</p>
+                <p class="text-[11px] text-emerald-300 truncate">🟢 Onlayn · ${roleLabel}</p>
+              </div>
+            </div>
+            <button type="button" onclick="sendServerInvite('${(u.name || 'Foydalanuvchi').replace(/'/g, '')}', '${u.uid || ''}')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold shrink-0 transition">
+              Chaqirish
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const defaultState = {
+      activeTab: 'home',
+      isRegistered: false,
+      student: null,
+      enrolledTeacherId: null,
+      coins: 0,
+      chatMessages: [],
+      theme: 'dark',
+      purchasedItems: [],
+      paymentPlan: null,
+      mentorApproved: false,
+      meetMicOn: true,
+      meetCamOn: true,
+      meetFocused: true,
+      customTeachers: [],
+      mentorApplicants: [],
+      savedCard: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function applyTheme() {
+      const isLight = appState.theme === 'light';
+      document.body.classList.toggle('light-mode', isLight);
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      const mobileBtn = document.getElementById('theme-toggle-mobile');
+      if (icon) icon.textContent = isLight ? '🌙' : '☀️';
+      if (label) label.textContent = isLight ? 'Tun' : 'Kun';
+      if (mobileBtn) mobileBtn.textContent = isLight ? '🌙' : '☀️';
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'light' ? 'dark' : 'light';
+      saveState();
+      applyTheme();
+    }
+
+    function switchTab(tabId) {
+      const tabs = ['home', 'teachers', 'jolly', 'coins', 'cabinet'];
+      const target = tabs.includes(tabId) ? tabId : 'home';
+      appState.activeTab = target;
+      saveState();
+
+      tabs.forEach(id => {
+        const el = document.getElementById('tab-' + id);
+        if (el) el.classList.toggle('hidden', id !== target);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === target);
+      });
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getAllTeachers() {
+      return [...teachers, ...(appState.customTeachers || [])];
+    }
+
+    let currentBookingPeriod = 'weekly';
+    let currentBookingHourlyRate = 150000;
+
+    function parseHourlyRate(priceStr) {
+      const digits = String(priceStr || '').replace(/[^\d]/g, '');
+      const num = parseInt(digits, 10);
+      return Number.isFinite(num) && num > 0 ? num : 150000;
+    }
+
+    function formatSom(num) {
+      return Math.round(num).toLocaleString('uz-UZ') + " so'm";
+    }
+
+    function setBookingPeriod(period) {
+      currentBookingPeriod = period === 'monthly' ? 'monthly' : 'weekly';
+      const wBtn = document.getElementById('book-weekly-btn');
+      const mBtn = document.getElementById('book-monthly-btn');
+      if (wBtn && mBtn) {
+        wBtn.className = currentBookingPeriod === 'weekly'
+          ? 'py-2 rounded-xl bg-sky-500 text-slate-950 font-extrabold transition'
+          : 'py-2 rounded-xl bg-white/10 text-sky-200 border border-white/15 font-bold transition';
+        mBtn.className = currentBookingPeriod === 'monthly'
+          ? 'py-2 rounded-xl bg-sky-500 text-slate-950 font-extrabold transition'
+          : 'py-2 rounded-xl bg-white/10 text-sky-200 border border-white/15 font-bold transition';
+      }
+      updateBookingPrice();
+    }
+
+    function updateBookingPrice() {
+      const hoursEl = document.getElementById('book-hours');
+      const baseEl = document.getElementById('book-base-price');
+      const feeEl = document.getElementById('book-fee-price');
+      const totalEl = document.getElementById('book-total-price');
+      if (!hoursEl || !baseEl || !feeEl || !totalEl) return;
+
+      const hours = Math.max(1, parseInt(hoursEl.value, 10) || 1);
+      const multiplier = currentBookingPeriod === 'monthly' ? 4 : 1;
+      const base = currentBookingHourlyRate * hours * multiplier;
+      const fee = base * 0.10;
+      const total = base + fee;
+
+      baseEl.textContent = formatSom(base);
+      feeEl.textContent = formatSom(fee);
+      totalEl.textContent = formatSom(total);
+    }
+
+    function renderTeachers() {
+      const grid = document.getElementById('teachers-grid');
+      const homeGrid = document.getElementById('home-top-teachers-grid');
+      const all = getAllTeachers();
+
+      if (!all.length) {
+        const emptyHtml = `
+          <div class="col-span-full glass-box rounded-2xl p-8 text-center space-y-3 border border-sky-400/20">
+            <p class="text-sm font-bold text-white">Hozircha serverda faol mentorlar yo'q</p>
+            <p class="text-xs text-slate-400">Birinchi mentor bo'lib ro'yxatdan o'ting va boshqalarga real vaqtda ko'rining!</p>
+            <button type="button" onclick="openMentorRegister()" class="px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold transition">
+              Mentor bo'lib kirish
+            </button>
+          </div>
+        `;
+        if (grid) grid.innerHTML = emptyHtml;
+        if (homeGrid) homeGrid.innerHTML = emptyHtml;
+        return;
+      }
+
+      const buildCard = (t) => {
+        const isCurrent = appState.enrolledTeacherId === t.id;
+        const initials = (t.initial && t.initial.length >= 2)
+          ? t.initial
+          : t.name.split(' ').map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase();
+        const companyText = t.company || (t.work ? t.work.split(',')[0].trim() : 'Mentor.uz');
+        const priceText = t.price || "150,000 so'm";
+        const ratingNum = String(t.rating || '4.9').replace('★', '').trim();
+        return `
+          <div onclick="openTeacherModal('${t.id}')" class="glass-box rounded-2xl p-5 sm:p-6 soft-shadow card-hover cursor-pointer flex flex-col justify-between gap-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-[11px] font-semibold">
+                  ${t.role}
+                </span>
+                <span class="text-xs font-bold text-slate-200 flex items-center gap-1">
+                  <span class="text-amber-300">★</span> ${ratingNum}
+                </span>
+              </div>
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-full bg-[#071a30] border border-sky-400/40 flex items-center justify-center text-sky-300 font-bold text-sm shrink-0">
+                  ${initials}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-white text-base leading-tight truncate">${t.name}</h3>
+                  <p class="text-xs text-sky-400 font-medium mt-0.5 truncate">${companyText}</p>
+                </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-sky-200 mb-1">Qayerda ishlagan?</label>
+                <input id="reg-work" type="text" placeholder="Masalan: Uzum Market" class="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-sky-200 mb-1">Telegram username / ID (o'quvchilar yozishi uchun)</label>
+              <input id="reg-telegram" type="text" placeholder="Masalan: @azizbek_dev" class="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-sky-400/25 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-300" />
+            </div>
+          </div>
+        `;
+      };
+
+      if (grid) grid.innerHTML = all.map(buildCard).join('');
+      if (homeGrid) homeGrid.innerHTML = all.slice(0, 3).map(buildCard).join('');
+    }
+
+    function saveMentorCard(e) {
+      e.preventDefault();
+      const num = (document.getElementById('card-number-input')?.value || '').trim();
+      const holder = (document.getElementById('card-holder-input')?.value || '').trim();
+      if (!num || num.replace(/\s+/g, '').length < 16 || !holder) {
+        showToast("Iltimos, to'g'ri 16 xonali karta raqami va egasining ismini kiriting!");
+        return;
+      }
+      appState.savedCard = { number: num, holder };
+      saveState();
+      renderMentorCardUI();
+      showToast('Karta muvaffaqiyatli saqlandi!');
+    }
+
+    function renderMentorCardUI() {
+      const badge = document.getElementById('saved-card-badge');
+      const disp = document.getElementById('saved-card-display');
+      if (!badge || !disp) return;
+      if (appState.savedCard && appState.savedCard.number) {
+        badge.classList.remove('hidden');
+        disp.classList.remove('hidden');
+        disp.textContent = `Saqlangan karta: ${appState.savedCard.number} · ${appState.savedCard.holder}`;
+      } else {
+        badge.classList.add('hidden');
+        disp.classList.add('hidden');
+      }
+    }
+
+    function renderRealMentorStats() {
+      const list = appState.mentorApplicants || [];
+      const totalEl = document.getElementById('stat-total-students');
+      const onlineEl = document.getElementById('stat-online-students');
+      const absentEl = document.getElementById('stat-absent-students');
+      const readyEl = document.getElementById('stat-ready-students');
+      const attList = document.getElementById('real-students-attendance-list');
+
+      const total = list.length;
+      const online = list.filter(a => a.admitted).length;
+      const absent = Math.max(0, total - online);
+      const ready = list.filter(a => a.ready).length;
+
+      if (totalEl) totalEl.textContent = total;
+      if (onlineEl) onlineEl.textContent = online;
+      if (absentEl) absentEl.textContent = absent;
+      if (readyEl) readyEl.textContent = ready;
+
+      if (!attList) return;
+      if (!list.length) {
+        attList.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Hozircha sizga yozilgan o'quvchilar yo'q. O'quvchi sizni tanlaganda shu yerda chiqadi.</p>`;
+        return;
+      }
+      attList.innerHTML = list.map(a => `
+        <div class="p-3.5 rounded-2xl bg-slate-950/50 border ${a.admitted ? 'border-emerald-400/25' : 'border-rose-500/25'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-white">${a.name} <span class="text-sky-300 font-normal">· ${a.track || 'IT'}</span></p>
+            <p class="text-[11px] text-sky-200/80 mt-0.5">📞 ${a.phone || '+998 raqam kiritilmagan'}</p>
+            <p class="text-[11px] ${a.admitted ? 'text-emerald-300' : 'text-amber-300'} mt-0.5">
+              ${a.admitted ? '🟢 Darsda (Onlayn)' : '🟡 Ruxsat kutilmoqda'}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="requestAdminCall('${(a.name || '').replace(/'/g, '')}', '${(a.phone || '').replace(/'/g, '')}')" class="px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/35 text-amber-200 text-[11px] font-bold transition">
+              📞 Admin telefon qilsin
+            </button>
+            <button type="button" onclick="toggleApplicantAdmit('${a.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${a.admitted ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-sky-500 hover:bg-sky-400 text-white'}">
+              ${a.admitted ? 'Darsda ✓' : 'Kiritish'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function requestAdminCall(studentName, phone) {
+      showToast(`Adminga so'rov yuborildi: ${studentName} (${phone || 'raqam yo\'q'}) ga telefon qiling!`);
+    }
+
+    function toggleApplicantAdmit(applicantId) {
+      if (!Array.isArray(appState.mentorApplicants)) return;
+      const target = appState.mentorApplicants.find(a => a.id === applicantId);
+      if (!target) return;
+      target.admitted = !target.admitted;
+      saveState();
+      renderMentorApplicants();
+      showToast(target.admitted ? `${target.name} jonli xonaga kiritildi!` : `${target.name} xonadan chiqarildi.`);
+    }
+
+    function launchMentorLiveRoom() {
+      const admitted = (appState.mentorApplicants || []).filter(a => a.admitted);
+      if (!admitted.length) {
+        showToast("Avval kamida bitta o'quvchini 'Kiritish' tugmasi bilan tanlang!");
+        return;
+      }
+      if (!appState.enrolledTeacherId) {
+        const myCard = (appState.customTeachers || []).find(t => t.name === appState.student?.name);
+        appState.enrolledTeacherId = myCard ? myCard.id : 't1';
+      }
+      appState.mentorApproved = true;
+      saveState();
+      switchTab('jolly');
+      showToast(`Jonli xona boshlandi! (${admitted.length} ta o'quvchi kiritildi)`);
+    }
+
+    function openTeacherModal(teacherId) {
+      const t = getAllTeachers().find(item => item.id === teacherId);
+      if (!t) return;
+      document.getElementById('modal-avatar').textContent = t.initial || t.name.charAt(0).toUpperCase();
+      document.getElementById('modal-name').textContent = t.name;
+      document.getElementById('modal-role').textContent = `${t.role} · ${t.company || 'Mentor.uz'}`;
+      document.getElementById('modal-bio').textContent = t.bio;
+      document.getElementById('modal-exp').textContent = t.exp || '—';
+      document.getElementById('modal-rating').textContent = t.rating || '4.9';
+      document.getElementById('modal-edu').textContent = t.edu || '—';
+      document.getElementById('modal-work').textContent = t.work || '—';
+      currentBookingHourlyRate = parseHourlyRate(t.price);
+      setBookingPeriod('weekly');
+      const btn = document.getElementById('modal-enroll-btn');
+      const isOwnCourse = appState.isRegistered && appState.student && appState.student.role === 'mentor' && appState.student.name === t.name;
+      if (isOwnCourse) {
+        btn.textContent = "Bu sizning kursingiz (Kabinetga o'tish)";
+        btn.className = "w-full py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-extrabold text-sm transition";
+        btn.onclick = () => {
+          closeTeacherModal();
+          switchTab('cabinet');
+        };
+      } else {
+        btn.textContent = "Darsga yozilish (+50 Coin)";
+        btn.className = "w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-sm transition";
+        btn.onclick = () => enrollWithTeacher(t.id);
+      }
+      const tgBtn = document.getElementById('modal-telegram-btn');
+      if (tgBtn) {
+        if (t.telegram) {
+          const handle = t.telegram.replace('@', '').trim();
+          tgBtn.href = `https://t.me/${handle}`;
+          tgBtn.textContent = `✈️ Telegramdan yozish (@${handle})`;
+          tgBtn.classList.remove('hidden');
+          tgBtn.classList.add('block');
+        } else {
+          tgBtn.classList.add('hidden');
+          tgBtn.classList.remove('block');
+        }
+      }
+      document.getElementById('teacher-modal').classList.add('is-open');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacher-modal').classList.remove('is-open');
+    }
+
+    function enrollWithTeacher(teacherId) {
+      if (!appState.isRegistered) {
+        closeTeacherModal();
+        switchTab('cabinet');
+        showToast("Avval Kabinetda ro'yxatdan o'ting!");
+        return;
+      }
+      const targetTeacher = getAllTeachers().find(t => t.id === teacherId);
+      if (targetTeacher && appState.student?.role === 'mentor' && appState.student?.name === targetTeacher.name) {
+        showToast("Siz o'zingizning kursingizga yozila olmaysiz!");
+        return;
+      }
+      const firstTime = !appState.enrolledTeacherId;
+      appState.enrolledTeacherId = teacherId;
+      if (firstTime) appState.coins += 50;
+      saveState();
+      closeTeacherModal();
+      renderAll();
+      showToast(firstTime ? "Ustozga yozildingiz! +50 Coin va Jolliy bo'lim ochildi." : "Ustoz muvaffaqiyatli yangilandi.");
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('jolly-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.chatMessages.push({ sender: appState.student?.name || 'Siz', text });
+      input.value = '';
+      saveState();
+      renderChat();
+    }
+
+    function renderChat() {
+      const box = document.getElementById('jolly-chat-box');
+      if (!box) return;
+      if (!appState.chatMessages.length) {
+        box.innerHTML = `<p class="text-sky-200/80 text-xs">Hozircha xabar yo'q. Ustozga birinchi savolingizni yozing!</p>`;
+        return;
+      }
+      box.innerHTML = appState.chatMessages.map(m => `
+        <div class="p-2.5 rounded-xl bg-white/10 border border-white/15">
+          <span class="font-bold text-sky-200">${m.sender}:</span> <span class="text-white">${m.text}</span>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderMeetGrid() {
+      const mentorStage = document.getElementById('meet-mentor-stage');
+      const studentsRail = document.getElementById('meet-students-rail');
+      if (!mentorStage || !studentsRail) return;
+
+      const teacher = getAllTeachers().find(t => t.id === appState.enrolledTeacherId);
+      const mentorName = teacher?.name || 'Mentor';
+      const mentorInitials = teacher?.initial || 'M';
+      const micOn = appState.meetMicOn !== false;
+      const camOn = appState.meetCamOn !== false;
+
+      mentorStage.innerHTML = `
+        <div class="relative rounded-2xl bg-gradient-to-br from-[#071a33] to-[#040d1a] border-2 border-sky-400/50 shadow-[0_0_24px_rgba(56,189,248,0.18)] p-6 flex flex-col items-center justify-center gap-3 min-h-[290px] h-full">
+          <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[11px] font-bold">👨‍🏫 Mentor (Asosiy ekran)</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">🟢 Jonli · ${camOn ? 'Kamera yoniq' : 'Kamera o\'chiq'}</span>
+          </div>
+          <div class="w-24 h-24 rounded-full bg-sky-500/20 border-2 border-sky-400/50 flex items-center justify-center text-sky-200 font-extrabold text-3xl mt-4">
+            ${mentorInitials}
+          </div>
+          <div class="text-center">
+            <p class="text-lg font-extrabold text-white">${mentorName}</p>
+            <p class="text-xs text-sky-300">${teacher?.role || 'Mentor'} · ${micOn ? '🎤 Mikrofon yoniq' : '🔇 Mikrofon o\'chiq'}</p>
+          </div>
+        </div>
+      `;
+
+      const students = [
+        {
+          name: appState.student?.name || 'Siz',
+          role: "O'quvchi (Siz)",
+          initials: (appState.student?.name || 'S').charAt(0).toUpperCase(),
+          focused: appState.meetFocused !== false
+        },
+        ...(appState.mentorApplicants || []).slice(0, 2).map((a, idx) => ({
+          name: a.name,
+          role: a.track,
+          initials: a.name.split(' ').map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase(),
+          focused: idx === 0 ? true : appState.meetFocused !== false
+        }))
+      ];
+
+      studentsRail.innerHTML = students.map(p => {
+        const ringClass = p.focused
+          ? 'border-emerald-400 shadow-[0_0_14px_rgba(16,185,129,0.22)]'
+          : 'border-rose-500 shadow-[0_0_16px_rgba(244,63,94,0.32)]';
+        const statusDot = p.focused
+          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">🟢 AI: Diqqatda</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-500/50 text-rose-300 text-[10px] font-bold">🔴 AI: Chalg\'idi</span>';
+
+        return `
+          <div class="relative rounded-2xl bg-[#040d1a] border-2 ${ringClass} p-3 flex items-center gap-3 min-h-[88px] transition-all">
+            <div class="w-11 h-11 rounded-full ${p.focused ? 'bg-sky-500/25 text-sky-200' : 'bg-rose-500/20 text-rose-200'} border border-white/15 flex items-center justify-center font-extrabold text-sm shrink-0">
+              ${p.initials}
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <p class="text-xs font-bold text-white truncate">${p.name}</p>
+              <p class="text-[10px] text-slate-400 truncate">${p.role}</p>
+              <div>${statusDot}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const micBtn = document.getElementById('btn-meet-mic');
+      const camBtn = document.getElementById('btn-meet-cam');
+      if (micBtn) micBtn.textContent = micOn ? '🎤 Mikrofon: Yoniq' : '🔇 Mikrofon: O\'chiq';
+      if (camBtn) camBtn.textContent = camOn ? '📹 Kamera: Yoniq' : '🚫 Kamera: O\'chiq';
+    }
+
+    function toggleMeetMic() {
+      appState.meetMicOn = appState.meetMicOn === false;
+      saveState();
+      renderMeetGrid();
+    }
+
+    function toggleMeetCam() {
+      appState.meetCamOn = appState.meetCamOn === false;
+      saveState();
+      renderMeetGrid();
+    }
+
+    function simulateAttentionToggle() {
+      appState.meetFocused = appState.meetFocused === false;
+      saveState();
+      renderMeetGrid();
+      showToast(appState.meetFocused ? 'Yashil: Kameraga qarab turibsiz!' : 'Qizil: Kameradan chalg\'ish aniqlandi!');
+    }
+
+    function checkSubmittedCode() {
+      const input = document.getElementById('live-code-input');
+      const result = document.getElementById('code-check-result');
+      const badge = document.getElementById('code-check-badge');
+      const code = (input?.value || '').trim();
+      if (!result || !badge) return;
+
+      badge.classList.remove('hidden');
+      if (!code) {
+        badge.textContent = 'Bo\'sh';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40';
+        result.textContent = 'Iltimos, avval kod kiriting.';
+        return;
+      }
+      badge.textContent = 'Muvaffaqiyatli ✓';
+      badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+      result.textContent = 'Kod toza va muvaffaqiyatli qabul qilindi!';
+      showToast('Muvaffaqiyatli ✓ Kod tekshiruvdan o\'tdi.');
+    }
+
+    function selectPaymentPlan(planName) {
+      appState.paymentPlan = planName;
+      saveState();
+      renderAll();
+      showToast(`"${planName}" to'lov rejasi tanlandi!`);
+    }
+
+    function buyShopItem(itemName, price) {
+      if ((appState.coins || 0) < price) {
+        showToast(`Coin yetarli emas! Sizda ${appState.coins} Coin bor, kerak: ${price}.`);
+        return;
+      }
+      appState.coins -= price;
+      appState.purchasedItems.push(itemName);
+      saveState();
+      renderAll();
+      showToast(`"${itemName}" xarid qilindi! (-${price} Coin)`);
+    }
+
+    function syncMentorApprovalUI() {
+      const badge = document.getElementById('mentor-approval-badge');
+      const desc = document.getElementById('mentor-approval-desc');
+      const approveBtn = document.getElementById('mentor-approve-btn');
+      const liveBtn = document.getElementById('live-room-btn');
+      if (!badge || !desc || !approveBtn || !liveBtn) return;
+
+      if (appState.mentorApproved) {
+        badge.textContent = 'Mentor ruxsati berildi ✓';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/40';
+        desc.textContent = 'Mentor ruxsat berdi — endi jonli xonaga kirishingiz mumkin.';
+        approveBtn.textContent = 'Ruxsatni bekor qilish';
+        liveBtn.disabled = false;
+        liveBtn.textContent = '🎥 Jonli xonaga kirish';
+        liveBtn.className = 'px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold cursor-pointer transition';
+      } else {
+        badge.textContent = 'Ruxsat kutilmoqda';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30';
+        desc.textContent = "Mentor sizning so'rovingizni tasdiqlagandan keyin jonli xona tugmasi faollashadi.";
+        approveBtn.textContent = 'Mentor ruxsatini berish';
+        liveBtn.disabled = true;
+        liveBtn.textContent = '🔒 Jonli xonaga kirish';
+        liveBtn.className = 'px-4 py-2 rounded-xl bg-white/15 text-sky-100/60 border border-white/20 text-xs font-bold cursor-not-allowed transition';
+      }
+    }
+
+    function toggleMentorApproval() {
+      appState.mentorApproved = !appState.mentorApproved;
+      saveState();
+      syncMentorApprovalUI();
+      showToast(appState.mentorApproved ? 'Mentor ruxsati berildi! Jonli xona ochildi.' : 'Mentor ruxsati bekor qilindi.');
+    }
+
+    function openMentorRegister() {
+      switchTab('cabinet');
+      setRegisterRole('mentor');
+      showToast("Mentor bo'lib ro'yxatdan o'tish oynasi ochildi.");
+    }
+
+    function setRegisterRole(role) {
+      const isMentor = role === 'mentor';
+      const roleInput = document.getElementById('reg-role');
+      const sBtn = document.getElementById('role-btn-student');
+      const mBtn = document.getElementById('role-btn-mentor');
+      const extra = document.getElementById('mentor-extra-fields');
+      const submitBtn = document.getElementById('reg-submit-btn');
+
+      if (roleInput) roleInput.value = isMentor ? 'mentor' : 'student';
+      if (sBtn) {
+        sBtn.className = !isMentor
+          ? 'py-2.5 rounded-xl bg-sky-500 text-white text-xs font-bold transition'
+          : 'py-2.5 rounded-xl text-sky-200 hover:bg-white/10 text-xs font-bold transition';
+      }
+      if (mBtn) {
+        mBtn.className = isMentor
+          ? 'py-2.5 rounded-xl bg-sky-500 text-white text-xs font-bold transition'
+          : 'py-2.5 rounded-xl text-sky-200 hover:bg-white/10 text-xs font-bold transition';
+      }
+      if (extra) extra.classList.toggle('hidden', !isMentor);
+      if (submitBtn) {
+        submitBtn.textContent = isMentor
+          ? "Mentor bo'lib ro'yxatdan o'tish (+50 Coin)"
+          : "O'quvchi bo'lib ro'yxatdan o'tish (+50 Coin)";
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const role = document.getElementById('reg-role')?.value === 'mentor' ? 'mentor' : 'student';
+      const name = (document.getElementById('reg-name')?.value || '').trim();
+      const phone = (document.getElementById('reg-phone')?.value || '').trim();
+      const track = (document.getElementById('reg-track')?.value || 'Frontend dasturlash').trim();
+      const exp = (document.getElementById('reg-exp')?.value || '').trim();
+      const edu = (document.getElementById('reg-edu')?.value || '').trim();
+      const work = (document.getElementById('reg-work')?.value || '').trim();
+      const telegram = (document.getElementById('reg-telegram')?.value || '').trim();
+
+      if (!name || !phone) {
+        showToast("Iltimos, ism va telefon raqamingizni kiriting!");
+        return;
+      }
+
+      appState.isRegistered = true;
+      appState.student = {
+        role,
+        name,
+        phone,
+        track,
+        exp: exp || '1+ yil',
+        edu: edu || '—',
+        work: work || 'Mentor.uz',
+        telegram: telegram || '',
+        isOnline: true
+      };
+      appState.coins = (appState.coins || 0) + 50;
+
+      if (role === 'mentor') {
+        const initials = name.split(' ').filter(Boolean).map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase() || 'M';
+        if (!Array.isArray(appState.customTeachers)) appState.customTeachers = [];
+        const existingIdx = appState.customTeachers.findIndex(t => t.name === name);
+        const card = {
+          id: existingIdx >= 0 ? appState.customTeachers[existingIdx].id : ('m_' + Date.now()),
+          name,
+          initial: initials,
+          role: track,
+          company: work || 'Mentor.uz',
+          price: "150,000 so'm",
+          rating: '5.0',
+          exp: exp || '1+ yil',
+          edu: edu || '—',
+          work: work || 'Mentor.uz',
+          telegram: telegram || '',
+          bio: `${track} yo'nalishi bo'yicha amaliyotchi mentor.`,
+          isOnline: true
+        };
+        if (existingIdx >= 0) appState.customTeachers[existingIdx] = card;
+        else appState.customTeachers.push(card);
+      }
+
+      saveState();
+      renderAll();
+      showToast(`${name}, xush kelibsiz! +50 Coin bonus berildi.`);
+    }
+
+    function logoutProfile() {
+      appState.isRegistered = false;
+      appState.student = null;
+      saveState();
+      renderAll();
+      showToast("Profildan chiqdingiz.");
+    }
+
+    function toggleMyMentorStatus() {
+      if (!appState.student || appState.student.role !== 'mentor') return;
+      appState.student.isOnline = appState.student.isOnline === false;
+      const myCard = (appState.customTeachers || []).find(t => t.name === appState.student.name);
+      if (myCard) myCard.isOnline = appState.student.isOnline;
+      saveState();
+      renderAll();
+      showToast(appState.student.isOnline ? 'Holat: Onlayn (Jonli)' : 'Holat: Oflayn');
+    }
+
+    function toggleMentorLivePanel() {
+      const panel = document.getElementById('mentor-live-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      renderMentorApplicants();
+    }
+
+    function renderMentorApplicants() {
+      const listEl = document.getElementById('mentor-applicants-list');
+      if (!listEl) return;
+      const list = appState.mentorApplicants || [];
+      if (!list.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400">Hozircha sizga yozilgan o'quvchilar yo'q.</p>`;
+        return;
+      }
+      listEl.innerHTML = list.map(a => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/50 border border-sky-400/20">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${a.name}</p>
+            <p class="text-[10px] text-sky-300 truncate">${a.track || 'IT'}</p>
+          </div>
+          <button type="button" onclick="toggleApplicantAdmit('${a.id}')" class="px-3 py-1 rounded-lg text-[11px] font-bold transition ${a.admitted ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-sky-500 hover:bg-sky-400 text-white'}">
+            ${a.admitted ? 'Tanlangan ✓' : 'Kiritish'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      const coinVal = appState.coins || 0;
+      const elHeaderCoins = document.getElementById('header-coins');
+      const elHeaderCoinsMobile = document.getElementById('header-coins-mobile');
+      const elCoinsPageBalance = document.getElementById('coins-page-balance');
+      const elOwnedCount = document.getElementById('owned-count');
+      if (elHeaderCoins) elHeaderCoins.textContent = coinVal;
+      if (elHeaderCoinsMobile) elHeaderCoinsMobile.textContent = coinVal;
+      if (elCoinsPageBalance) elCoinsPageBalance.textContent = coinVal;
+      if (elOwnedCount) elOwnedCount.textContent = (appState.purchasedItems || []).length;
+
+      // Headerda Ro'yxatdan o'tish <-> Foydalanuvchi avatari + ismi
+      const authBtn = document.getElementById('header-auth-btn');
+      const profBtn = document.getElementById('header-profile-btn');
+      const authBtnM = document.getElementById('header-auth-btn-mobile');
+      const profBtnM = document.getElementById('header-profile-btn-mobile');
+      if (appState.isRegistered && appState.student) {
+        const initials = appState.student.name
+          .split(' ')
+          .filter(Boolean)
+          .map(w => w.charAt(0))
+          .join('')
+          .slice(0, 2)
+          .toUpperCase() || 'U';
+        if (authBtn) authBtn.classList.add('hidden');
+        if (profBtn) {
+          profBtn.classList.remove('hidden');
+          profBtn.classList.add('flex');
+          const ha = document.getElementById('header-avatar');
+          const hn = document.getElementById('header-name');
+          if (ha) ha.textContent = initials;
+          if (hn) hn.textContent = appState.student.name;
+        }
+        if (authBtnM) authBtnM.classList.add('hidden');
+        if (profBtnM) {
+          profBtnM.classList.remove('hidden');
+          profBtnM.classList.add('flex');
+          const ham = document.getElementById('header-avatar-mobile');
+          const hnm = document.getElementById('header-name-mobile');
+          if (ham) ham.textContent = initials;
+          if (hnm) hnm.textContent = appState.student.name;
+        }
+      } else {
+        if (authBtn) authBtn.classList.remove('hidden');
+        if (profBtn) {
+          profBtn.classList.add('hidden');
+          profBtn.classList.remove('flex');
+        }
+        if (authBtnM) authBtnM.classList.remove('hidden');
+        if (profBtnM) {
+          profBtnM.classList.add('hidden');
+          profBtnM.classList.remove('flex');
+        }
+      }
+
+      // Kabinet profili
+      const regForm = document.getElementById('register-form');
+      const roleSwitcher = document.getElementById('role-switcher');
+      const prof = document.getElementById('cabinet-profile');
+      if (appState.isRegistered && appState.student) {
+        if (regForm) regForm.classList.add('hidden');
+        if (roleSwitcher) roleSwitcher.classList.add('hidden');
+        if (prof) prof.classList.remove('hidden');
+        document.getElementById('prof-name').textContent = appState.student.name;
+        document.getElementById('prof-phone').textContent = appState.student.phone;
+        document.getElementById('prof-track').textContent = appState.student.track;
+        const profAvatar = document.getElementById('prof-avatar-initials');
+        if (profAvatar) {
+          profAvatar.textContent = appState.student.name
+            .split(' ')
+            .filter(Boolean)
+            .map(w => w.charAt(0))
+            .join('')
+            .slice(0, 2)
+            .toUpperCase() || 'U';
+        }
+        const isMentor = appState.student.role === 'mentor';
+        document.getElementById('prof-role-badge').textContent = isMentor ? '✨ Mentor profili' : "✨ O'quvchi profili";
+        const statusBtn = document.getElementById('prof-status-btn');
+        if (statusBtn) statusBtn.classList.toggle('hidden', !isMentor);
+        const premiumBox = document.getElementById('prof-premium-box');
+        if (premiumBox) premiumBox.classList.toggle('hidden', !isMentor);
+        const mentorDash = document.getElementById('mentor-dashboard-panel');
+        const studentDash = document.getElementById('student-dashboard-panel');
+        if (mentorDash) mentorDash.classList.toggle('hidden', !isMentor);
+        if (studentDash) studentDash.classList.toggle('hidden', isMentor);
+        if (!isMentor) {
+          const sCoins = document.getElementById('student-prof-coins');
+          const sStatus = document.getElementById('student-prof-status');
+          if (sCoins) sCoins.textContent = appState.coins || 0;
+          if (sStatus) {
+            const teacher = getAllTeachers().find(t => t.id === appState.enrolledTeacherId);
+            sStatus.textContent = teacher
+              ? `${teacher.name} (${appState.mentorApproved ? 'Jonli xona ochiq ✓' : 'Ruxsat kutilmoqda'})`
+              : 'Hozircha ustoz tanlanmagan';
+          }
+        }
+        const mDetails = document.getElementById('prof-mentor-details');
+        if (mDetails) {
+          mDetails.classList.toggle('hidden', !isMentor);
+          if (isMentor) {
+            document.getElementById('prof-exp').textContent = appState.student.exp || '—';
+            document.getElementById('prof-edu').textContent = appState.student.edu || '—';
+            document.getElementById('prof-work').textContent = appState.student.work || '—';
+            const statusText = document.getElementById('prof-status-text');
+            const statusDot = document.getElementById('prof-status-dot');
+            const online = appState.student.isOnline !== false;
+            if (statusText) {
+              statusText.textContent = online ? '🟢 Onlayn (Jonli)' : '⚪ Oflayn';
+              statusText.className = online ? 'text-emerald-300' : 'text-slate-300';
+            }
+            if (statusDot) {
+              statusDot.className = online
+                ? 'absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 border-[3px] border-[#07162b] shadow-[0_0_12px_rgba(52,211,153,0.8)]'
+                : 'absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-400 border-[3px] border-[#07162b]';
+            }
+          }
+        }
+      } else {
+        if (regForm) regForm.classList.remove('hidden');
+        if (roleSwitcher) roleSwitcher.classList.remove('hidden');
+        if (prof) prof.classList.add('hidden');
+      }
+
+      renderTeachers();
+      renderMentorCardUI();
+      renderRealMentorStats();
+      syncMentorApprovalUI();
+
+      // Jolliy bo'lim holatini (Ko'rgazma / Navbatda / Ochiq) yangilash
+      const isUnlocked = appState.isRegistered && !!appState.enrolledTeacherId && appState.mentorApproved;
+      const lockedView = document.getElementById('jolly-locked-view');
+      const unlockedView = document.getElementById('jolly-unlocked-view');
+      const pageBadge = document.getElementById('jolly-page-badge');
+      const homeBadge = document.getElementById('home-jolly-badge');
+      const lockedTitle = document.getElementById('jolly-locked-title');
+      const lockedDesc = document.getElementById('jolly-locked-desc');
+      const lockedRegBtn = document.getElementById('jolly-locked-reg-btn');
+      const lockedStartBtn = document.getElementById('jolly-locked-start-btn');
+
+      if (lockedRegBtn && lockedStartBtn) {
+        lockedRegBtn.classList.toggle('hidden', appState.isRegistered);
+        lockedStartBtn.classList.toggle('hidden', !appState.isRegistered);
+      }
+
+      if (lockedView && unlockedView) {
+        lockedView.classList.toggle('hidden', isUnlocked);
+        unlockedView.classList.toggle('hidden', !isUnlocked);
+      }
+
+      if (isUnlocked) {
+        if (pageBadge) {
+          pageBadge.textContent = 'Ochiq (Jonli)';
+          pageBadge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/40';
+        }
+        if (homeBadge) {
+          homeBadge.textContent = 'Ochiq';
+          homeBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30';
+        }
+        renderMeetGrid();
+        renderChat();
+      } else {
+        const isWaiting = appState.isRegistered && !!appState.enrolledTeacherId;
+        if (pageBadge) {
+          pageBadge.textContent = isWaiting ? 'Navbatda' : "Ko'rgazma";
+          pageBadge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30';
+        }
+        if (homeBadge) {
+          homeBadge.textContent = isWaiting ? 'Navbatda' : "Ko'rgazma";
+          homeBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30';
+        }
+        if (lockedTitle && lockedDesc) {
+          if (isWaiting) {
+            lockedTitle.textContent = 'Mentor ruxsati kutilmoqda';
+            lockedDesc.textContent = "Siz ustozga yozilgansiz. Mentor ruxsat bergach Google Meet jonli xonasi avtomatik ochiladi.";
+          } else {
+            lockedTitle.textContent = "Jolliy bo'lim hozircha yopiq";
+            lockedDesc.textContent = "Avval Kabinetda ro'yxatdan o'ting, so'ngra Ustozlar bo'limidan biror ustozga darsga yoziling.";
+          }
+        }
+      }
+
+      applyTheme();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab(appState.activeTab || 'home');
+    });
+  </script>
+
+  <!-- REAL-VAQT BULUTLI SINXRONIZATSIYA (BARCHA BRAUZERLAR UCHUN) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'mentoruz-academy';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined') return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        // 1. Umumiy mentorlarni real vaqtda tinglash (barcha brauzerlarda ko'rinadi)
+        const mentorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'mentors');
+        onSnapshot(mentorsCol, (snap) => {
+          const cloudMentors = [];
+          snap.forEach((d) => cloudMentors.push({ id: d.id, ...d.data() }));
+          appState.customTeachers = cloudMentors;
+          saveState();
+          renderTeachers();
+        }, (err) => console.warn('Mentors sync xatosi:', err));
+
+        // 2. Jonli xona chatini real vaqtda tinglash
+        const chatCol = collection(db, 'artifacts', appId, 'public', 'data', 'live_chat');
+        onSnapshot(chatCol, (snap) => {
+          const msgs = [];
+          snap.forEach((d) => msgs.push(d.data()));
+          msgs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          appState.chatMessages = msgs;
+          renderChat();
+        }, (err) => console.warn('Chat sync xatosi:', err));
+
+        // 3. Umumiy Online Server (PUBG style lobby presence)
+        const presenceCol = collection(db, 'artifacts', appId, 'public', 'data', 'online_users');
+        const updateMyPresence = () => {
+          if (!currentUser) return;
+          setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'online_users', currentUser.uid), {
+            uid: currentUser.uid,
+            name: appState.student?.name || 'Beta Ustoz (Mehmon)',
+            role: appState.student?.role || 'student',
+            track: appState.student?.track || 'Umumiy server',
+            isOnline: true,
+            lastSeen: Date.now()
+          }).catch((err) => console.warn('Presence xatosi:', err));
+        };
+        updateMyPresence();
+        setInterval(updateMyPresence, 30000);
+
+        onSnapshot(presenceCol, (snap) => {
+          const now = Date.now();
+          const onlineUsers = [];
+          snap.forEach((d) => {
+            const data = d.data();
+            if (data && (now - (data.lastSeen || 0) < 120000)) {
+              onlineUsers.push(data);
+            }
+          });
+          onlineUsers.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+          renderServerOnlineList(onlineUsers);
+        }, (err) => console.warn('Presence sync xatosi:', err));
+
+        // 4. Jonli xonaga chaqirish (Server Invites)
+        const invitesCol = collection(db, 'artifacts', appId, 'public', 'data', 'room_invites');
+        window.__sendCloudInvite = function(targetName, targetUid) {
+          if (!currentUser) return;
+          addDoc(invitesCol, {
+            fromUid: currentUser.uid,
+            fromName: appState.student?.name || 'Beta Ustoz',
+            targetName: targetName || 'Foydalanuvchi',
+            targetUid: targetUid || '',
+            createdAt: Date.now()
+          }).then(() => {
+            showToast(`${targetName} ga jonli xonaga chaqiruv yuborildi!`);
+          }).catch((err) => console.warn('Invite send xatosi:', err));
+        };
+
+        // 5. O'quvchining ustozga yozilishini real vaqtda tinglash (enrollments)
+        const enrollmentsCol = collection(db, 'artifacts', appId, 'public', 'data', 'enrollments');
+        onSnapshot(enrollmentsCol, (snap) => {
+          const allEnrolls = [];
+          snap.forEach((d) => allEnrolls.push({ id: d.id, ...d.data() }));
+          const myCard = (appState.customTeachers || []).find(t => t.name === appState.student?.name);
+          const myId = myCard ? myCard.id : null;
+          if (myId) {
+            appState.mentorApplicants = allEnrolls.filter(e => e.teacherId === myId);
+            renderRealMentorStats();
+            renderMentorApplicants();
+          }
+        }, (err) => console.warn('Enrollments sync xatosi:', err));
+
+        const origEnrollWithTeacher = window.enrollWithTeacher;
+        window.enrollWithTeacher = function(teacherId) {
+          origEnrollWithTeacher(teacherId);
+          if (currentUser && appState.isRegistered && appState.student) {
+            addDoc(enrollmentsCol, {
+              teacherId,
+              studentUid: currentUser.uid,
+              name: appState.student.name,
+              phone: appState.student.phone,
+              track: appState.student.track,
+              admitted: false,
+              ready: false,
+              createdAt: Date.now()
+            }).catch((err) => console.warn('Enrollment save xatosi:', err));
+          }
+        };
+
+        // Mavjud funksiyalarni bulutga ulash
+        const origHandleRegister = window.handleRegister;
+        window.handleRegister = function(e) {
+          origHandleRegister(e);
+          updateMyPresence();
+          if (currentUser && appState.student && appState.student.role === 'mentor') {
+            const latest = (appState.customTeachers || []).find(t => t.name === appState.student.name);
+            if (latest) {
+              setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'mentors', latest.id), latest)
+                .catch((err) => console.warn('Mentor save xatosi:', err));
+            }
+          }
+        };
+
+        const origToggleStatus = window.toggleMyMentorStatus;
+        window.toggleMyMentorStatus = function() {
+          origToggleStatus();
+          if (currentUser && appState.student && appState.student.role === 'mentor') {
+            const myCard = (appState.customTeachers || []).find(t => t.name === appState.student.name);
+            if (myCard) {
+              setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'mentors', myCard.id), myCard)
+                .catch((err) => console.warn('Status save xatosi:', err));
+            }
+          }
+        };
+
+        const origSendChat = window.sendChatMessage;
+        window.sendChatMessage = function(e) {
+          e.preventDefault();
+          const input = document.getElementById('jolly-chat-input');
+          const text = (input?.value || '').trim();
+          if (!text || !currentUser) return;
+          addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'live_chat'), {
+            sender: appState.student?.name || 'Mehmon',
+            text,
+            createdAt: Date.now()
+          }).catch((err) => console.warn('Chat send xatosi:', err));
+          input.value = '';
+        };
+      } catch (err) {
+        console.warn('Bulutli sinxronizatsiya ulanmadi:', err);
+      }
+    }
+
+    initCloudSync();
+  </script>
+</body>
+</html>
